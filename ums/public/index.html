@@ -144,6 +144,20 @@ body:has(.login){background:var(--bg)}
 .trg b,.trs b{display:block;font-size:16px}
 .trs{background:var(--soft);border-radius:12px;padding:14px}
 @media print{aside,.top,.noprint{display:none!important}.shell{display:block}main{padding:0}.card{box-shadow:none}}
+
+h4{margin:18px 0 6px;font-size:15px;font-weight:700}
+.dot{margin-left:auto;background:#fcd34d;color:#2a1a00;border-radius:99px;font-size:11px;font-weight:800;padding:1px 8px}.dot[hidden]{display:none}
+.nt{display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-bottom:1px solid var(--bd)}.nt:last-child{border-bottom:0}
+.nt.new{border-left:4px solid #f5b301;padding-left:12px;background:var(--soft);border-radius:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip2{font-size:13px;padding:5px 12px;border-radius:99px;background:var(--soft)}.chip2.no{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.chip2.pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.sc{width:78px;padding:7px 8px}
+.pbar{display:block;height:6px;width:90px;background:var(--bd);border-radius:99px;margin-top:5px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.bars{display:flex;gap:14px;align-items:flex-end;height:160px;padding-top:10px}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.bar i{display:block;width:100%;max-width:64px;background:linear-gradient(180deg,#fcd34d,#f59e0b);border-radius:10px 10px 0 0;min-height:4px}.bar span{font-weight:700}.bar b{color:var(--mu)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f1f3d;color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:50;max-width:90vw;border-left:4px solid #fcd34d}.toast.bad{border-left-color:#ff8a80}
+.card{transition:box-shadow .15s}.card:hover{box-shadow:0 2px 4px rgba(15,31,61,.06),0 16px 36px -16px rgba(15,31,61,.28)}
 </style></head>
 <body><div id="app"></div>
 <script>
@@ -191,8 +205,8 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const U=i=>db.users.find(u=>u.id==i),C=i=>db.courses.find(c=>c.id==i),R=r=>db.users.filter(u=>u.role==r),nid=()=>db.nid++;
 const letter=g=>g==null?"–":g>=85?"A":g>=75?"B":g>=65?"C":g>=50?"D":"F";
 const pct=e=>e.t?Math.round(100*e.p/e.t):null;
-const IC={"Overview":"<rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/>","Users":"<circle cx='9' cy='8' r='3.5'/><path d='M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2.3.6 3.6 2.4 4 5'/>","Courses":"<path d='M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13'/>","Enrollments":"<rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V3h6v1M9 11h6M9 15h4'/>","Browse courses":"<circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'/>"};IC["My courses"]=IC.Courses;IC.Transcript="<path d='M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'/>";IC.Transcripts=IC.Transcript;IC["GPA Simulator"]="<path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/>";IC.Announcements="<path d='M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0'/>";
-const TABS={admin:["Overview","Users","Courses","Enrollments","Transcripts","Announcements"],teacher:["My courses"],student:["My courses","Browse courses","Transcript","GPA Simulator"]};
+const IC={"Overview":"<rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/>","Users":"<circle cx='9' cy='8' r='3.5'/><path d='M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2.3.6 3.6 2.4 4 5'/>","Courses":"<path d='M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13'/>","Enrollments":"<rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V3h6v1M9 11h6M9 15h4'/>","Browse courses":"<circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'/>"};IC["My courses"]=IC.Courses;IC.Transcript="<path d='M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'/>";IC.Transcripts=IC.Transcript;IC.Notifications="<path d='M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0'/>";IC.Profile="<circle cx='12' cy='8' r='4'/><path d='M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5'/>";IC["Marks and attendance"]="<path d='M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h9'/>";IC["GPA Simulator"]="<path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/>";IC.Announcements="<path d='M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0'/>";
+const TABS={admin:["Overview","Users","Courses","Enrollments","Transcripts","Announcements","Notifications","Profile"],teacher:["My courses","Notifications","Profile"],student:["My courses","Browse courses","Marks and attendance","Transcript","GPA Simulator","Notifications","Profile"]};
 const opts=(a,f)=>a.map(x=>`<option value="${x.id}">${esc(f(x))}</option>`).join("");
 
 
@@ -201,7 +215,7 @@ function render(){
  if(!me){app.innerHTML=loginHTML();return}
   const tabs=TABS[me.role];if(!tabs.includes(tab))tab=tabs[0];
  app.innerHTML=`<div class="shell"><aside><div class="brand"><span class="logo">${LOGO}</span><div class="bt"><b>University</b><small>Management System</small></div></div>
- <nav>${tabs.map(t=>`<button class="tb ${t==tab?"on":""}" onclick="go('${t}')"><svg viewBox="0 0 24 24">${IC[t]}</svg>${t}</button>`).join("")}</nav>
+ <nav>${tabs.map(t=>`<button class="tb ${t==tab?"on":""}" onclick="go('${t}')"><svg viewBox="0 0 24 24">${IC[t]}</svg>${t}${t==="Notifications"?`<span class="dot" id="nd" ${unread()?"":"hidden"}>${unread()}</span>`:""}</button>`).join("")}</nav>
  <div class="me"><span class="av">${esc(me.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</span><div><b>${esc(me.name)}</b><small>${me.role}</small></div><button class="btn alt" onclick="logout()">Sign out</button></div></aside>
  <section class="content"><div class="top"><h2>${tab}</h2><span class="mu">${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}</span></div>
  <main>${msg?`<div class="err">${esc(msg)}</div>`:""}${me.role!=="admin"&&tab===tabs[0]?notesHTML():""}${VIEW[me.role+":"+tab]()}</main></section></div>`;
@@ -215,6 +229,7 @@ function go(t){tab=t;attCid=null;render()}
 const tbl=(h,rows)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows||`<tr><td colspan="${h.length}" class="mu">Nothing here yet.</td></tr>`}</table></div>`;
 const VIEW={
 "admin:Overview":()=>`<div class="grid">${[["Students",R("student").length],["Teachers",R("teacher").length],["Courses",db.courses.length],["Enrollments",db.enr.length],["Students at risk",R("student").filter(u=>risk(u.id).length).length]].map(s=>`<div class="card stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join("")}</div>
+ <div class="card"><h3>Grade distribution</h3><p class="mu">Number of course results in each grade.</p>${distChart()}</div>
  <div class="card"><h3>Top performers</h3>${tbl(["Rank","Student","GPA"],R("student").filter(u=>gpa(u.id)!=null).sort((a,b)=>gpa(b.id)-gpa(a.id)).slice(0,5).map((u,i)=>`<tr><td>${i+1}</td><td>${esc(u.name)}</td><td>${f2(gpa(u.id))}</td></tr>`).join(""))}</div>
  <div class="card"><h3>Students needing attention</h3><p class="mu">Flagged for a GPA below 2.00 or attendance below 75%.</p>${tbl(["Student","GPA","Attendance","Warnings"],R("student").filter(u=>risk(u.id).length).map(u=>`<tr><td>${esc(u.name)}</td><td>${f2(gpa(u.id))}</td><td>${att(u.id)==null?"–":att(u.id)+"%"}</td><td>${risk(u.id).map(r=>`<span class="badge warn">${esc(r)}</span>`).join(" ")}</td></tr>`).join(""))}</div>
  <div class="card"><h3>Courses at a glance</h3>${tbl(["Code","Course","Teacher","Enrolled"],db.courses.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td>${esc((U(c.tid)||{}).name||"Unassigned")}</td><td>${db.enr.filter(e=>e.cid==c.id).length}</td></tr>`).join(""))}</div>`,
@@ -231,13 +246,10 @@ const VIEW={
 "admin:Announcements":()=>`<div class="card"><h3>Post an announcement</h3><div class="row"><input id="nt" placeholder="Write a message for all students and teachers"><button class="btn" onclick="addNote()">Post announcement</button></div></div><div class="card">${tbl(["Date","Message",""],db.notes.map(n=>`<tr><td>${esc(n.d)}</td><td style="white-space:normal">${esc(n.t)}</td><td><button class="btn del" onclick="delNote(${n.id})">Delete</button></td></tr>`).join(""))}</div>`,
 "admin:Enrollments":()=>`<div class="card"><h3>Enroll a student</h3><div class="row"><select id="es">${opts(R("student"),x=>x.name)}</select><select id="ec">${opts(db.courses,x=>x.code+" – "+x.name)}</select><button class="btn" onclick="enrol(+v('es'),+v('ec'))">Enroll</button></div></div>
  <div class="card">${tbl(["Student","Course","Grade",""],db.enr.map((e,i)=>`<tr><td>${esc((U(e.sid)||{}).name)}</td><td>${esc((C(e.cid)||{}).code)}</td><td>${e.g==null?"–":e.g+" ("+letter(e.g)+")"}</td><td><button class="btn del" onclick="unenrol(${i})">Remove</button></td></tr>`).join(""))}</div>`,
-"teacher:My courses":()=>{const cs=db.courses.filter(c=>c.tid==me.id);return cs.length?cs.map(c=>{const es=db.enr.filter(e=>e.cid==c.id);
- return `<div class="card"><h3>${esc(c.code)} · ${esc(c.name)}</h3><p class="mu">${es.length} students · ${c.credits} credits · class average ${es.some(e=>e.g!=null)?Math.round(es.reduce((s,e)=>s+(e.g||0),0)/es.filter(e=>e.g!=null).length):"–"}</p>
- ${tbl(["Student","Marks (0–100)","Grade","Attendance"],es.map(e=>{const a=pct(e);return `<tr><td>${esc((U(e.sid)||{}).name)}${(e.g!=null&&e.g<50)||(pct(e)!=null&&pct(e)<75)?' <span class="badge warn">At risk</span>':""}</td><td><input type="number" min="0" max="100" style="width:80px" value="${e.g==null?"":e.g}" onchange="setGrade(${c.id},${e.sid},this.value)"></td><td>${letter(e.g)}</td><td class="${a!=null&&a<75?"low":""}">${a==null?"–":a+"%"}</td></tr>`}).join(""))}
- ${attCid==c.id?`<div class="row mu">Tick students who are present today:</div>${es.map(e=>`<div class="row"><label><input type="checkbox" class="pr" value="${e.sid}" checked> ${esc((U(e.sid)||{}).name)}</label></div>`).join("")}<button class="btn" onclick="saveAtt(${c.id})">Save attendance</button> <button class="btn alt" onclick="attCid=null;render()">Cancel</button>`:`<div class="row"><button class="btn alt" onclick="attCid=${c.id};render()">Take attendance</button></div>`}</div>`}).join(""):`<div class="card mu">No courses are assigned to you yet. Ask an admin to assign one.</div>`},
+"teacher:My courses":teacherView,"student:Marks and attendance":marksView,"admin:Notifications":notifView,"teacher:Notifications":notifView,"student:Notifications":notifView,"admin:Profile":profileView,"teacher:Profile":profileView,"student:Profile":profileView,
 "student:My courses":()=>{const es=db.enr.filter(e=>e.sid==me.id);const gs=es.filter(e=>e.g!=null);const avg=gs.length?Math.round(gs.reduce((s,e)=>s+e.g,0)/gs.length):null;
  return `${warnBox(me.id)}<div class="grid"><div class="card stat"><b>${f2(gpa(me.id))}</b><span>GPA (out of 4.00)</span></div><div class="card stat"><b>${es.length}</b><span>Courses</span></div><div class="card stat"><b>${avg==null?"–":avg}</b><span>Average marks</span></div></div>
- <div class="card">${tbl(["Course","Teacher","Credits","Marks","Grade","Attendance"],es.map(e=>{const c=C(e.cid)||{},a=pct(e);return `<tr><td>${esc(c.code)} · ${esc(c.name)}</td><td>${esc((U(c.tid)||{}).name||"–")}</td><td>${c.credits}</td><td>${e.g==null?"–":e.g}</td><td>${letter(e.g)}</td><td class="${a!=null&&a<75?"low":""}">${a==null?"–":a+"%"}</td></tr>`}).join(""))}</div><p class="mu">Attendance below 75% is shown in red.</p>`},
+ <div class="card">${tbl(["Course","Teacher","Credits","Marks","Grade","Attendance"],es.map(e=>{const c=C(e.cid)||{},a=pct(e);return `<tr><td>${esc(c.code)} · ${esc(c.name)}</td><td>${esc((U(c.tid)||{}).name||"–")}</td><td>${c.credits}</td><td>${e.g==null?"–":e.g+"%"}<span class="pbar"><i style="width:${e.g||0}%"></i></span></td><td>${letter(e.g)}</td><td class="${a!=null&&a<75?"low":""}">${a==null?"–":a+"%"}</td></tr>`}).join(""))}</div><p class="mu">Attendance below 75% is shown in red.</p>`},
 "student:Browse courses":()=>{const mine=db.enr.filter(e=>e.sid==me.id).map(e=>e.cid);const cs=db.courses.filter(c=>!mine.includes(c.id));
  return `<div class="card">${tbl(["Code","Course","Credits","Teacher",""],cs.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td>${c.credits}</td><td>${esc((U(c.tid)||{}).name||"–")}</td><td><button class="btn" onclick="enrol(${me.id},${c.id})">Enroll</button></td></tr>`).join(""))}</div>`}
 };
@@ -253,14 +265,14 @@ const VIEW={
 
 // ---- API layer: all data lives on the server (SQLite) and is fetched over REST ----
 let token=null;
-db={users:[],courses:[],enr:[],notes:[]};
+db={users:[],courses:[],enr:[],notes:[],assess:[],scores:[],att:[],notifs:[]};
 async function API(method,path,body){
  const r=await fetch("/api"+path,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:body?JSON.stringify(body):undefined});
  let j={};try{j=await r.json()}catch(e){}
  if(!r.ok)throw new Error(j.error||"Request failed.");
  return j}
 async function refresh(){db=await API("GET","/bootstrap");me=db.me}
-async function act(method,path,body){try{await API(method,path,body);await refresh()}catch(e){msg=e.message}render()}
+
 async function login(){
  try{const r=await API("POST","/auth/login",{email:v("em").trim(),password:v("pw")});
   token=r.token;try{sessionStorage.setItem("ums_token",token)}catch(e){}
@@ -271,11 +283,63 @@ const addUser=()=>act("POST","/users",{name:v("nn").trim(),email:v("ne").trim(),
 const delUser=i=>act("DELETE","/users/"+i);
 const addCourse=()=>act("POST","/courses",{code:v("cc").trim(),name:v("cn").trim(),credits:+v("cr")||3,teacherId:+v("ct")||null});
 const delCourse=i=>act("DELETE","/courses/"+i);
-const enrol=(s,c)=>act("POST","/enrollments",{studentId:s,courseId:c});
+const enrol=(s,c)=>act("POST","/enrollments",{studentId:s,courseId:c},"Enrolled. The teacher and the administrator were notified.");
 const unenrol=i=>act("DELETE","/enrollments/"+db.enr[i].id);
-const setGrade=(c,s,val)=>act("PUT","/grades",{courseId:c,studentId:s,marks:val===""?null:Math.round(+val)});
-function saveAtt(c){const here=[...document.querySelectorAll(".pr:checked")].map(x=>+x.value);attCid=null;act("POST","/attendance",{courseId:c,present:here})}
+
 const addNote=()=>act("POST","/announcements",{text:v("nt").trim()});
 const delNote=i=>act("DELETE","/announcements/"+i);
+
+// ---- Teacher, student and shared screens added for marks, dated attendance and notifications ----
+function TODAY(){return new Date().toISOString().slice(0,10)}
+let attDate=TODAY();
+const sName=i=>(U(i)||{}).name||"";
+const unread=()=>db.notifs.filter(n=>!n.r).length;
+function toast(t,bad){const d=document.createElement("div");d.className="toast"+(bad?" bad":"");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
+async function act(method,path,body,ok){try{await API(method,path,body);await refresh();if(ok)toast(ok)}catch(e){msg=e.message;toast(e.message,true)}render()}
+const addAssess=c=>act("POST","/assessments",{courseId:c,title:v("an"+c).trim(),type:v("at"+c),maxMarks:+v("am"+c),weight:+v("aw"+c)},"Assessment added.");
+const delAssess=i=>act("DELETE","/assessments/"+i,null,"Assessment deleted.");
+function saveScores(c){const scores=[...document.querySelectorAll('.sc[data-c="'+c+'"]')].map(i=>({assessmentId:+i.dataset.a,studentId:+i.dataset.s,marks:i.value===""?null:+i.value}));act("PUT","/scores",{courseId:c,scores},"Marks saved. Students were notified.")}
+function saveAtt(c){const d=v("ad"+c)||attDate;const present=[...document.querySelectorAll('.pr[data-c="'+c+'"]:checked')].map(x=>+x.value);attDate=d;act("POST","/attendance",{courseId:c,date:d,present},"Attendance saved for "+d+".")}
+const setAll=(c,on)=>document.querySelectorAll('.pr[data-c="'+c+'"]').forEach(x=>x.checked=on);
+function exportCsv(cid){const c=C(cid),as=db.assess.filter(a=>a.cid==cid),es=db.enr.filter(e=>e.cid==cid),q=x=>'"'+String(x).replace(/"/g,'""')+'"';
+ const rows=[["Student","Email",...as.map(a=>a.title+" (/"+a.max+")"),"Total %","Attendance %"],...es.map(e=>[sName(e.sid),(U(e.sid)||{}).email||"",...as.map(a=>{const r=db.scores.find(x=>x.aid==a.id&&x.sid==e.sid);return r?r.m:""}),e.g==null?"":e.g,e.t?Math.round(100*e.p/e.t):""])];
+ const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));l.download=c.code+"-marks.csv";l.click()}
+function distChart(){const c={A:0,B:0,C:0,D:0,F:0};db.enr.forEach(e=>{if(e.g!=null)c[letter(e.g)]++});const m=Math.max(1,...Object.values(c));
+ return `<div class="bars">${Object.entries(c).map(([k,n])=>`<div class="bar"><span>${n}</span><i style="height:${Math.round(100*n/m)}%"></i><b>${k}</b></div>`).join("")}</div>`}
+function teacherView(){
+ const cs=db.courses.filter(c=>c.tid==me.id);
+ if(!cs.length)return `<div class="card mu">No courses are assigned to you yet. Ask an administrator to assign one.</div>`;
+ return cs.map(c=>{
+  const as=db.assess.filter(a=>a.cid==c.id),es=db.enr.filter(e=>e.cid==c.id),tw=as.reduce((s,a)=>s+a.w,0),gr=es.filter(e=>e.g!=null);
+  const avg=gr.length?Math.round(gr.reduce((s,e)=>s+e.g,0)/gr.length)+"%":"–";
+  const rec=db.att.filter(r=>r.cid==c.id),dates=[...new Set(rec.map(r=>r.d))].sort(),taken=rec.filter(r=>r.d==attDate);
+  const was=s=>{const r=taken.find(x=>x.sid==s);return r?r.s=="P":true};
+  const val=(a,s)=>{const r=db.scores.find(x=>x.aid==a.id&&x.sid==s);return r?r.m:""};
+  return `<div class="card"><div class="row"><h3 style="flex:1">${esc(c.code)} · ${esc(c.name)}</h3><button class="btn alt" onclick="exportCsv(${c.id})">Export marks (CSV)</button></div>
+  <p class="mu">${es.length} students · ${c.credits} credits · class average ${avg}</p>
+  <h4>1. Assessments: quizzes, assignments and exams</h4>
+  ${tbl(["Title","Type","Maximum marks","Weight",""],as.map(a=>`<tr><td>${esc(a.title)}</td><td><span class="badge">${esc(a.type)}</span></td><td>${a.max}</td><td>${a.w}%</td><td><button class="btn del" onclick="delAssess(${a.id})">Delete</button></td></tr>`).join(""))}
+  <p class="${tw==100?"mu":"low"}">Total weight: ${tw}%${tw==100?"":" (it should add up to 100%)"}</p>
+  <div class="row"><select id="at${c.id}">${["Quiz","Assignment","Midterm","Final","Project","Lab"].map(t=>`<option>${t}</option>`).join("")}</select><input id="an${c.id}" placeholder="Title, for example Quiz 3"><input id="am${c.id}" type="number" min="1" placeholder="Maximum marks"><input id="aw${c.id}" type="number" min="1" max="100" placeholder="Weight (%)"><button class="btn" onclick="addAssess(${c.id})">Add assessment</button></div>
+  <h4>2. Marks</h4>
+  ${as.length?`${tbl(["Student",...as.map(a=>esc(a.title)+" (/"+a.max+")"),"Total","Attendance"],es.map(e=>{const a=e.t?Math.round(100*e.p/e.t):null,flag=(e.g!=null&&e.g<50)||(a!=null&&a<75);return `<tr><td>${esc(sName(e.sid))}${flag?' <span class="badge warn">At risk</span>':""}</td>${as.map(x=>`<td><input class="sc" type="number" min="0" max="${x.max}" step="0.5" data-c="${c.id}" data-a="${x.id}" data-s="${e.sid}" value="${val(x,e.sid)}"></td>`).join("")}<td>${e.g==null?"–":e.g+"% ("+letter(e.g)+")"}</td><td class="${a!=null&&a<75?"low":""}">${a==null?"–":a+"%"}</td></tr>`}).join(""))}<div class="row"><button class="btn" onclick="saveScores(${c.id})">Save marks</button><span class="mu">Marks are saved only when you press this button, and students are notified.</span></div>`:`<p class="mu">Add at least one assessment to start entering marks.</p>`}
+  <h4>3. Attendance</h4>
+  <div class="row"><span class="mu">Class date</span><input type="date" id="ad${c.id}" value="${attDate}" max="${TODAY()}" onchange="attDate=this.value||TODAY();render()" style="flex:0 0 auto"><button class="btn alt" onclick="setAll(${c.id},true)">All present</button><button class="btn alt" onclick="setAll(${c.id},false)">All absent</button></div>
+  ${taken.length?`<p class="mu">Attendance for this date is already saved. Saving again will update it.</p>`:""}
+  <div class="chips">${es.map(e=>`<label class="chip2 pick"><input type="checkbox" class="pr" data-c="${c.id}" value="${e.sid}" ${was(e.sid)?"checked":""}> ${esc(sName(e.sid))}</label>`).join("")}</div>
+  <div class="row"><button class="btn" onclick="saveAtt(${c.id})">Save attendance</button></div>
+  <p class="mu">Dates already recorded (${dates.length}): ${dates.length?dates.map(d=>`<a href="#" onclick="attDate='${d}';render();return false">${d}</a>`).join(", "):"none yet"}</p></div>`}).join("")}
+function marksView(){
+ const es=db.enr.filter(e=>e.sid==me.id);
+ return es.length?es.map(e=>{const c=C(e.cid)||{},as=db.assess.filter(a=>a.cid==e.cid),rec=db.att.filter(r=>r.cid==e.cid&&r.sid==me.id).sort((a,b)=>a.d<b.d?-1:1),a=e.t?Math.round(100*e.p/e.t):null;
+  return `<div class="card"><h3>${esc(c.code)} · ${esc(c.name)}</h3>
+  ${tbl(["Assessment","Type","Score","Weight"],as.map(x=>{const r=db.scores.find(y=>y.aid==x.id&&y.sid==me.id);return `<tr><td>${esc(x.title)}</td><td><span class="badge">${esc(x.type)}</span></td><td>${r?r.m+" / "+x.max:"Not graded yet"}</td><td>${x.w}%</td></tr>`}).join(""))}
+  <p>Overall: <b>${e.g==null?"–":e.g+"% ("+letter(e.g)+")"}</b> · Attendance: <b class="${a!=null&&a<75?"low":""}">${e.t?e.p+" of "+e.t+" classes ("+a+"%)":"–"}</b></p>
+  <div class="chips">${rec.map(r=>`<span class="chip2 ${r.s=="P"?"":"no"}">${r.d} · ${r.s=="P"?"Present":"Absent"}</span>`).join("")}</div></div>`}).join(""):`<div class="card mu">You are not enrolled in any course yet. Open Browse courses to enroll.</div>`}
+function notifView(){const n=db.notifs;return `<div class="card"><div class="row"><h3 style="flex:1">Notifications</h3><button class="btn alt" onclick="act('POST','/notifications/read')">Mark all as read</button></div>${n.length?n.map(x=>`<div class="nt ${x.r?"":"new"}"><b>${esc(x.t)}</b><span class="mu">${esc(x.d)} UTC</span></div>`).join(""):`<p class="mu">No notifications yet.</p>`}</div>`}
+function profileView(){return `<div class="card"><h3>My profile</h3><div class="trg"><div><span class="mu">Name</span><b>${esc(me.name)}</b></div><div><span class="mu">Email address</span><b>${esc(me.email)}</b></div><div><span class="mu">Role</span><b style="text-transform:capitalize">${me.role}</b></div></div></div>
+ <div class="card"><h3>Change password</h3><div class="row"><input id="cp" type="password" placeholder="Current password" autocomplete="current-password"><input id="np2" type="password" placeholder="New password (at least 6 characters)" autocomplete="new-password"><button class="btn" onclick="changePw()">Update password</button></div></div>`}
+async function changePw(){try{await API("POST","/auth/password",{current:v("cp"),next:v("np2")});toast("Password updated.");$("#cp").value="";$("#np2").value=""}catch(e){toast(e.message,true)}}
+setInterval(async()=>{if(!token||!me)return;try{db.notifs=await API("GET","/notifications");const d=$("#nd");if(d){d.textContent=unread();d.hidden=!unread()}}catch(e){}},20000);
 (async()=>{try{token=sessionStorage.getItem("ums_token");if(token)await refresh()}catch(e){token=null;me=null}render()})();
 </script></body></html>
